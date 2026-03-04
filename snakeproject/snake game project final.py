@@ -1,5 +1,3 @@
-
-
 # snake_game_project_final.py
 # import the required modules for the game
 import pygame
@@ -150,7 +148,7 @@ def draw_game_over(surface, score, player, font_obj, big_font_obj):
     # String manipulation: personalised game over message
     title   = big_font_obj.render(f"Game Over, {player}!", True, RED)
     result  = font_obj.render(f"Apples eaten: {score}", True, WHITE)
-    restart = font_obj.render("Press R to restart  |  Q to quit", True, GOLD)
+    restart = font_obj.render("Press R to restart", True, GOLD)
     surface.blit(title,   (WIDTH // 2 - title.get_width()   // 2, HEIGHT // 2 - 70))
     surface.blit(result,  (WIDTH // 2 - result.get_width()  // 2, HEIGHT // 2))
     surface.blit(restart, (WIDTH // 2 - restart.get_width() // 2, HEIGHT // 2 + 45))
@@ -183,14 +181,11 @@ while True:
                 if event.key in (pygame.K_RIGHT, pygame.K_d) and state["direction"] != (-1, 0):
                     state["direction"] = (1,  0)
 
-            # Restart or quit after game over
+            # Restart after game over
             if state["game_over"]:
                 if event.key == pygame.K_r:
                     state = reset_game()
                     state["food"] = place_food(state["snake"])
-                if event.key == pygame.K_q:
-                    pygame.quit()
-                    sys.exit()
 
     # Update snake movement and scoring
     if not state["game_over"]:
